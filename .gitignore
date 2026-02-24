@@ -15,3 +15,6 @@ Thumbs.db
 # Rider / VS Code
 .idea/
 .vscode/
+
+# Install scripts
+dotnet-install.sh
