@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!--
+      Enable XML doc comments so that <summary> tags on controllers and models
+      are picked up by the built-in OpenAPI generator (no extra tooling needed).
+    -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);1591</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!--
+      Asp.Versioning — URL-segment versioning for controller-based APIs.
+      AddApiExplorer() bridges versioning metadata to the OpenAPI generator.
+    -->
+    <PackageReference Include="Asp.Versioning.Mvc"             Version="8.1.1" />
+    <PackageReference Include="Asp.Versioning.Mvc.ApiExplorer" Version="8.1.1" />
+
+    <!--
+      Microsoft.AspNetCore.OpenApi — the OFFICIAL .NET 9/10 OpenAPI integration.
+      Replaces Swashbuckle / NSwag.  Generates OpenAPI 3.1 documents from
+      controller metadata and XML docs.  Uses IOpenApiDocumentTransformer for
+      customisation.
+    -->
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.*" />
+
+    <!--
+      Scalar.AspNetCore — modern API reference UI that consumes the OpenAPI JSON.
+      Replaces Swagger UI.
+    -->
+    <PackageReference Include="Scalar.AspNetCore" Version="2.12.46" />
+  </ItemGroup>
+
+</Project>
